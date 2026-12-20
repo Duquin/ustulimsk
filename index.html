@@ -1,830 +1,301 @@
-<!doctype html><html><head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"><meta http-equiv="X-UA-Compatible" content="ie=edge"><title>Document</title>
-    
-    
-    
-    
-    <style>
-      *, *:before, *:after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        text-rendering: geometricprecision !important;
-      }
-      .backgroundWrapper {
-        position: absolute;
-        top: 0;
-        left: 0;
-      }
-      .background {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-      }
-      .background img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .framesGrid {
-        display: flex;
-        flex-flow: row wrap;
-        gap: 10px;
-      }
-      .frame {
-        position: relative;
-        /* overflow: hidden; */
-      }
-      .framePrev {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 1 !important;
-        transform: translate(0, 0);
-      }
-      .permanentAnimWrapper {
-        position: absolute;
-        top: 0;
-        left: 0;
-      }
-      .frameTransition {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 100 !important;
-        transform: translate(0, 0);
-      }
-
-      .overlayWrapper {
-        position: absolute;
-        top: 0%;
-        left: 0%;
-        right: 0%;
-        bottom: 0%;
-        z-index: 200;
-      }
-
-      .media {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        position: absolute;
-      }
-      .media-background {
-        top: 0px;
-        left: 0px;
-      }
-      .media svg {
-        width: 100%;
-        height: 100%;
-      }
-      .media.media-element {
-        object-fit: contain;
-      }
-      .mediaWrapper {
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .cropped {
-        overflow: hidden !important;
-      }
-      .mediaWrapperImage {
-        overflow: visible;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .mediaWrapperImageClip {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .photo-dash-stroke {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        pointer-events: none;
-      }
-      .vignette {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        z-index: 1;
-      }
-      .table-row {
-        width: 100%;
-        max-width: 100%;
-      }
-      .table-text {
-        text-align: center;
-        white-space: normal;
-        word-wrap: break-word;
-        width: 100%;
-        overflow-wrap: break-word;
-      }
-      .table-text p, span {
-        margin-bottom: 0;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-      }
-      .frameWrapper {
-        position: relative;
-      }
-      .flyvi-watermark-canvas {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 9999;
-      }
-      .flyvi-watermark-logo {
-        position: absolute;
-        right: 3%;
-        bottom: 3%;
-        user-select: none;
-        width: 30%;
-        opacity: 0.6;
-        background: rgba(0,0,0,0.2);
-        padding: 2%;
-        border-radius: 1rem;
-      }
-      .wrapper-mask {
-        transform-origin: 0 0;
-        position: absolute;
-        top: 0;
-        left: 0;
-        /* for editor compatibility with ff fix */
-        border: 0.009px solid transparent;
-      }
-      .wrapper-mask img {
-        opacity: 1 !important;
-      }
-      .sticker-wrapper {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-      }
-      .sticker-shadow1 {
-        display: flex;
-        width: 100%;
-        justify-content: center;
-        position: absolute;
-        bottom: -23px;
-        left: 0px;
-        z-index: -90;
-      }
-      .sticker-shadow1 svg {
-        min-width: 113%;
-      }
-      .figure-svg svg {
-        overflow: visible !important;
-      }
-      .sticker-shadow {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-      }
-      .sticker-text p {
-        margin: 0px 5%;
-      }
-      .flyvi-render-decor_mask {
-        position: absolute;
-        user-select: none;
-        pointer-events: none;
-        object-fit: cover;
-      }
-      .flyvi-watermark-logo > img {
-        width: 100%;
-      }
-      .font-editor-container p {
-        margin-bottom: 0;
-        font-synthesis: weight style;
-        /* width: 100%; */
-      }
-      .font-editor-container span[style*="text-decoration: line-through;"] div {
-        text-decoration: line-through;
-      }
-      .font-editor-container span[style*="text-decoration: underline;"] div {
-        text-decoration: underline;
-      }
-      .flyvi-text span[style*="-webkit-background-clip: text"] {
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-        padding: 0 0.5em;
-        margin: 0 -0.5em;
-      }
-      .flyvi-text {
-        counter-reset: list 0;
-      }
-      .flyvi-text p:not([style*="list-style-type: none;"]) {
-        counter-reset: list 0;
-      }
-      .flyvi-text p[style*="list-style-type: none;"] {
-        counter-increment: list;
-      }
-      .flyvi-text p[style*="list-style-type: none;"]::before{
-        position: absolute;
-        left: 10px;
-        letter-spacing: 0;
-        content: counter(list) ". ";
-      }
-      .flyvi-text p[style*="list-style-type: decimal;"]::marker {
-        width: 1.7em;
-        content: counter(list) ". ";
-      }
-      /* "; " в начале обязательно: иначе селектор-подстрока ловит и "-webkit-text-fill-color: transparent"
-         (градиентный текст) и делает линии подчёркивания/зачёркивания прозрачными */
-      .flyvi-text[style*="; color: transparent"] span{
-        color: transparent!important;
-      }
-
-      @supports (font-synthesis-weight: none) {
-        .synthetic-bold-stroke {
-          font-synthesis-weight: none;
-          -webkit-text-stroke-width: calc(var(--export-text-stroke-width, 0px) + 1em / 32);
-        }
-      }
-
-      .flyvi-sticker {
-        counter-reset: list 0;
-        text-align: center;
-        white-space: normal;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        margin: auto 0;
-      }
-      .flyvi-figure {
-        counter-reset: list 0;
-        text-align: center;
-        white-space: normal;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-      }
-      .flyvi-sticker p {
-        margin: 0px 5%;
-      }
-      .flyvi-sticker p:not([style*="list-style-type: none;"]) {
-        counter-reset: list 0;
-      }
-      .flyvi-sticker p[style*="list-style-type: none;"] {
-        counter-increment: list;
-      }
-      .flyvi-sticker p[style*="list-style-type: none;"]::before{
-        position: absolute;
-        left: calc(10px * var(--export-scale, 1));
-        letter-spacing: 0;
-        content: counter(list) ". ";
-      }
-      .flyvi-sticker .numbered[style*="margin-left: 1.7em"]::before {
-        left: 0.5em;
-      }
-      .flyvi-sticker p[style*="list-style-type: decimal;"]::marker {
-        width: 1.7em;
-        content: counter(list) ". ";
-      }
-      .flyvi-sticker[style*="; color: transparent"] span{
-        color: transparent!important;
-      }
-
-
-      .animation__spanParent{
-        -webkit-background-clip: text!important;
-      }
-
-      .animation__charWrapper{
-        background-color: inherit;
-      }
-
-      .flyvi-render-decor_drawing {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-      .table-decor {
-        position: relative;
-        height: 100%;
-        width: 100%;
-        table-layout: auto;
-      }
-      .table-data {
-        position: relative;
-        vertical-align: middle;
-      }
-      .numbered[style*="margin-left: 1.7em"] {
-        display: block;
-        counter-increment: section;
-      }
-      .numbered[style*="margin-left: 1.7em"]::before {
-        content: counter(section) ". ";
-        position: absolute;
-        left: calc(20px * var(--export-scale, 1) + var(--list-marker-shift, 0px));
-        letter-spacing: 0;
-      }
-      .infographic-value {
-        font-family: sans-serif;
-        /* transform: none !important; */
-      }
-      .line-svg {
-        display: block;
-        position: absolute;
-        min-height: 1px;
-        min-width: 1px;
-        overflow: visible;
-      }
-      .flyvi-render-decor_figure svg {
-        overflow: visible !important;
-        position: absolute;
-        width: 100%;
-        height: 100%;
-      }
-      .path-wrapper {
-        display: flex;
-        min-width: 100%;
-        min-height: 100%;
-        top: 0px;
-        left: 0px;
-      }
-
-
-      .figure-square p {margin: 0px 5%;}
-      .figure-heart p {margin: 0px 15%;}
-      .figure-rounded-square p {margin: 0px 5%;}
-      .figure-star1 p {margin: 0px 29%;}
-      .figure-star2 p {margin: 0px 28%;}
-      .figure-star3 p {margin: 0px 23%;}
-      .figure-arrows p {margin: 0px 20%;}
-      .figure-arrow-left p {margin: 0px 20%;}
-      .figure-arrow-right p {margin: 0px 20%;}
-      .figure-arrow-top p {margin: 0px 28%;}
-      .figure-arrow-bottom p {margin: 0px 28%;}
-      .figure-pentagon p {margin: 0px 23%;}
-      .figure-rect1 p {margin: 0px 24%;}
-      .figure-rect2 p {margin: 0px 24%;}
-      .figure-rect3 p {margin: 0px 20%;}
-      .figure-rect4 p {margin: 0px 12%;}
-      .figure-octagon p {margin: 0px 20%;}
-      .figure-octagon1 p {margin: 0px 20%;}
-      .figure-octagon2 p {margin: 0px 20%;}
-      .figure-hexagon p {margin: 0px 20%;}
-      .figure-rev-hexagon p {margin: 0px 20%;}
-      .figure-rhombus p {margin: 0px 24%;}
-      .figure-circle p {margin: 0px 19%;}
-      .figure-triangle {margin-top: 30%}
-      .figure-triangle1 {margin-bottom: 30%}
-      .figure-triangle p {margin: 0px 27%;}
-      .figure-triangle1 p {margin: 0px 27%;}
-      .figure-polygon p {margin: 0px 19%;}
-      .figure-polygon1 p {margin: 0px 19%;}
-      .figure-polygon2 p {margin: 0px 19%;}
-      .figure-polygon3 p {margin: 0px 19%;}
-      .figure-polygon4 {margin-bottom: 15%;}
-      .figure-polygon4 p {margin: 0px 5%;}
-      .figure-polygon5 {margin-bottom: 18%;}
-      .figure-polygon5 p {margin: 0px 5%;}
-      .figure-polygon6 p {margin: 0px 5%;}
-      .figure-polygon7 p {margin: 0px 18%;}
-      .figure-polygon8 {margin-bottom: 20%;}
-      .figure-polygon8 p {margin: 0px 5%;}
-      .figure-polygon9 {margin-top: 20%;}
-      .figure-polygon9 p {margin: 0px 5%;}
-      .figure-pointer p {margin: 0px 22%;}
-      .figure-dialog {margin-bottom: 20%;}
-      .figure-dialog p {margin: 0px 5%;}
-      .figure-dialog1 {margin-bottom: 10%;}
-      .figure-dialog1 p {margin: 0px 10%;}
-      .figure-cloud p {margin: 0px 21%;}
-      .figure-cross p {margin: 0px 5%;}
-      .figure-cross1 p {margin: 0px 30%;}
-      .figure-rectangle p {margin: 0px 23%;}
-      .figure-rectangle1 p {margin: 0px 23%;}
-      .figure-trapezoid p {margin: 0px 25%;}
-      .figure-trapezoid1 p {margin: 0px 25%;}
-
-      a {
-        text-decoration: none;
-        color: inherit;
-      }
-
-      .mainFrame {
-        overflow: hidden;
-      }
-
-      #fpsDot {
-        z-index: 600;
-        min-width: 50px;
-        max-height: 100px;
-        height: 100%;
-        bottom: 0;
-        font-size: 80px;
-        font-weight: 700;
-        position: absolute;
-        overflow: hidden;
-        transition: all 0.1s linear;
-        background-color: #ffffff;
-      }
-      #fpsDot1 {
-        z-index: 500;
-        width: 80px;
-        height: 500px;
-        top: 100%;
-        font-size: 80px;
-        font-weight: 700;
-        position: absolute;
-        overflow: hidden;
-        transition: all 0.1s linear;
-      }
-    </style>
-<style>@font-face { src: url("assets/37dd6245196d730f9c082e61368680c0.woff2");
-    font-family: 'Corvetta';
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-</style><style>/* This stylesheet generated by Transfonter (https://transfonter.org) on February 25, 2018 4:00 PM */
-
-
-
-
-
-
-
-@font-face { src: url("assets/94dac78eee406a8c8f0406b69b85ac2b.woff");
-    font-family: 'Roboto';
-    font-weight: normal;
-    font-style: normal;
-  ascent-override: 95.0195%;
-  descent-override: 25%;
-  line-gap-override: 0%;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</style><style>/* This stylesheet generated by Transfonter (https://transfonter.org) on June 26, 2017 2:30 PM */
-
-@font-face { src: url("assets/7f6276b7922fe80f9a224e56e1abfda5.woff");
-	font-family: 'Lobster';
-	font-weight: normal;
-	font-style: normal;
-}
-</style><style>@font-face { src: url("assets/9ad5a5ad51e7a8d7d2a0e5e3da52fa7f.woff2");
-    font-family: 'Adigiana';
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-</style><style>@font-face { src: url("assets/86f99a41b38f7371de9e73c943da4429.woff2");
-    font-family: 'Annabelle';
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-</style></head><body>
-  <div id="app"><div class="framesGrid"><div id="mainFrame" class="frameWrapper" style="width: 1920px; height: 1080px;"><div class="frame" style="width: 1920px; height: 1080px; overflow: hidden; border-radius: 0px;" data-flyvi-page="1"> <div class="frameTransition" style="width: 1920px; height: 1080px;"><div class="permanentAnimWrapper permanentAnimation-526646606" style="transform-origin: 0px 0px;"><div class="backgroundWrapper" id="animation-526646606" pageanimationduration="0" style="width: 1920px; height: 1080px;"><div class="background" style="background-color: rgb(255, 255, 255);"></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647064" style="transform-origin: 891.3px 232.66px;"><div class="mediaWrapperImage" id="animation-526647064" pageanimationduration="0" style="position: absolute; width: 604.6px; height: 337.32px; transform: translate(589px, 64px) rotate(0deg); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="media" style="position: absolute; width: 604.6px; height: 337.32px; transform: translate(0px, 0px) scale(1, 1);"><div widthout-stroke="" class="flyvi-render-decor flyvi-render-decor_figure figure-without-stroke" style="color: rgb(255, 255, 255); width: 100%; height: 100%; z-index: 1; position: absolute;"><svg viewBox="0 0 604.6 337.32" preserveAspectRatio="none" class="rounded-rect-figure-svg" style="overflow: visible;">   <path d="M46.98385714285714 0 H557.6161428571429 a46.98385714285714 46.98385714285714 0 0 1 46.98385714285714 46.98385714285714 V290.3361428571429 a46.98385714285714 46.98385714285714 0 0 1 -46.98385714285714 46.98385714285714 H46.98385714285714 a46.98385714285714 46.98385714285714 0 0 1 -46.98385714285714 -46.98385714285714 V46.98385714285714 a46.98385714285714 46.98385714285714 0 0 1 46.98385714285714 -46.98385714285714 Z" fill="#FFFFFFFF"></path>  </svg></div> <div class="media" style="color: rgb(255, 255, 255); width: 100%; height: 100%;"><svg viewBox="0 0 604.6 337.32" preserveAspectRatio="none" class="rounded-rect-figure-svg" style="overflow: visible;">     </svg></div> <div><svg viewBox="0 0 604.6 337.32" width="604.6" height="337.32" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647253" style="transform-origin: 960px 540px;"><div class="mediaWrapperImage" id="animation-526647253" pageanimationduration="0" style="position: absolute; width: 1920px; height: 1080px; transform: translate(0px, 0px) rotate(0deg); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip cropped"><div style="position: absolute; width: 1920px; height: 1280px; transform: translate(0px, 0px) scale(1, 1);"><img src="assets/483b4d162fe1c584c4e59297d60215e2.jpg" class="media" style="filter: url(&quot;#filter_id-526647253&quot;);"> <div><svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-526647505" style="transform-origin: 265.89px 148.495px;"><div class="font-editor-container" id="animation-526647505" pageanimationduration="0" style="position: absolute; width: 531.78px; height: 197px; transform: translate(0px, 49.99px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div id="font-editor-preview-526647505" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: transparent; display: inline-block; font-size: 81.9px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto; -webkit-text-stroke: 1.638px rgb(255, 255, 255); --export-text-stroke-width: 1.6380000000000003px; text-shadow: rgba(0, 0, 0, 0.5) 0.195832em 0.155402em 0em;"><p><span style="font-family: Corvetta, var(--font-1821a755-3656-4626-86f7-703aa8ee5754);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">Усть-Илимск</span></p></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647712" style="transform-origin: 960px 466.095px;"><div class="font-editor-container" id="animation-526647712" pageanimationduration="0" style="position: absolute; width: 1820px; height: 98px; transform: translate(50px, 417.1px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div id="font-editor-preview-526647712" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(0, 0, 0); display: inline-block; font-size: 81.9px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-df2c4170-6c54-4b97-963e-763c22e8212c);color: #000000FF;"><br></span></p></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647723" style="transform-origin: 773.405px 606.5px;"><div class="font-editor-container" id="animation-526647723" pageanimationduration="0" style="position: absolute; width: 1390.81px; height: 601px; transform: translate(78px, 306px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div id="font-editor-preview-526647723" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: transparent; display: inline-block; font-size: 50.1px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto; -webkit-text-stroke: 2.8056px rgb(255, 255, 255); --export-text-stroke-width: 2.8056px; text-shadow: rgba(0, 0, 0, 0.5) 0.195832em 0.155402em 0em;"><p><span style="font-family: Corvetta, var(--font-d95afddd-bb75-4054-9ace-d8e2127a5afc);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">молодой сибирский город на Ангаре, построенный в 70-е годы вокруг Усть-Илимской ГЭС и лесопромышленного комплекса. Два берега, два лица: старый камерный Левобережье и просторное Правобережье, а между ними — могучая река. Город романтики строек, которому Пахмутова посвятила песню; здесь тайга подступает к каждому двору, а зимы — по-настоящему сибирские.</span></p></div></div></div></div> <div class="overlayWrapper" style="width: 1920px; height: 1080px;"></div></div> <div id="watermark" class="flyvi-watermark-canvas"><div class="flyvi-watermark-logo"><img src="assets/126bca795799b8d07590bc5c435af549.svg" alt="watermark"></div></div></div></div>  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <div id="app"><div class="framesGrid"><div id="mainFrame" class="frameWrapper" style="width: 1920px; height: 1080px;"><div class="frame" style="width: 1920px; height: 1080px; overflow: hidden; border-radius: 0px;" data-flyvi-page="2"> <div class="frameTransition" style="width: 1920px; height: 1080px;"><div class="permanentAnimWrapper permanentAnimation-526647764" style="transform-origin: 960px 540px;"><div class="backgroundWrapper" id="animation-526647764" pageanimationduration="0" style="width: 1920px; height: 1080px;"><div class="background" style="background-color: rgb(255, 255, 255);"></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647770" style="transform-origin: 960px 540px;"><div class="mediaWrapperImage" id="animation-526647770" pageanimationduration="0" style="position: absolute; width: 1920px; height: 1080px; transform: translate(0px, 0px) rotate(0deg); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip cropped"><div style="position: absolute; width: 1920px; height: 1280px; transform: translate(0px, 0px) scale(1, 1);"><img src="assets/cce9660c95621eaa83f20a1c55c9746b.jpg" class="media" style="filter: url(&quot;#filter_id-526647770&quot;);"> <div><svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-526647774" style="transform-origin: 911.355px 214px;"><div class="font-editor-container" id="animation-526647774" pageanimationduration="0" style="position: absolute; width: 960.71px; height: 188px; transform: translate(431px, 120px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div id="font-editor-preview-526647774" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(255, 255, 255); display: inline-block; font-size: 78.3px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Lobster, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto; text-shadow: rgba(0, 0, 0, 0.5) 0.152749em 0.121214em 0em, rgba(0, 0, 0, 0.2) 0.305497em 0.242428em 0em;"><p><span style="font-family: Lobster, var(--font-614e065b-4ef7-4e58-94c8-8ca614dc7223);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">Три интересных факта о городе Усть-Илимск</span></p></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647805" style="transform-origin: 945.11px 598.5px;"><div class="font-editor-container" id="animation-526647805" pageanimationduration="0" style="position: absolute; width: 1374.22px; height: 607px; transform: translate(258px, 293px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div id="font-editor-preview-526647805" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(255, 255, 255); display: inline-block; font-size: 70.8px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto; -webkit-text-stroke: 1.416px rgb(0, 0, 0); --export-text-stroke-width: 1.4160000000000001px;"><p><span class="lastInserted-new-9b63184b-6716-422b-9e6d-238af3325760" style="font-family: Roboto, var(--font-9b63184b-6716-422b-9e6d-238af3325760);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;"><br></span></p><p><span class="lastInserted-new-9b63184b-6716-422b-9e6d-238af3325760" style="font-family: Adigiana, var(--font-9b63184b-6716-422b-9e6d-238af3325760);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;font-weight: 900;">Три главных факта: Усть-Илимску всего полвека — он вырос в 70-е вокруг одной из мощнейших ГЭС России. Его прославила песня Пахмутовой «Письмо на Усть-Илим», которую позже пели «Би-2». А стоит он в глухой тайге на Ангаре — до Братска отсюда несколько сотен километров</span><span class="lastInserted-new-9b63184b-6716-422b-9e6d-238af3325760" style="font-family: 'Roboto', var(--font-9b63184b-6716-422b-9e6d-238af3325760), 'Roboto';color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">.</span></p></div></div></div></div> <div class="overlayWrapper" style="width: 1920px; height: 1080px;"></div></div> <div id="watermark" class="flyvi-watermark-canvas"><div class="flyvi-watermark-logo"><img src="assets/126bca795799b8d07590bc5c435af549.svg" alt="watermark"></div></div></div></div>  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <div id="app"><div class="framesGrid"><div id="mainFrame" class="frameWrapper" style="width: 1920px; height: 1080px;"><div class="frame" style="width: 1920px; height: 1080px; overflow: hidden; border-radius: 0px;" data-flyvi-page="3"> <div class="frameTransition" style="width: 1920px; height: 1080px;"><div class="permanentAnimWrapper permanentAnimation-526647876" style="transform-origin: 960px 540px;"><div class="backgroundWrapper" id="animation-526647876" pageanimationduration="0" style="width: 1920px; height: 1080px;"><div class="background" style="background-color: rgb(255, 255, 255);"></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647884" style="transform-origin: 959.99px 539.975px;"><div class="mediaWrapperImage" id="animation-526647884" pageanimationduration="0" style="position: absolute; width: 1919.98px; height: 1080.01px; transform: translate(0px, -0.03px) rotate(0deg); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip"><div style="position: absolute; width: 1919.99px; height: 1080.02px; transform: translate(0.015px, 0.015px) scale(1, 1);"><img src="assets/91270269775d0dec6a0fb7b112d50072.jpg" class="media" style="filter: url(&quot;#filter_id-526647884&quot;);"> <div><svg viewBox="0 0 1919.98 1080.01" width="1919.98" height="1080.01" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-526647890" style="transform-origin: 904.1px 516px;"><div class="font-editor-container" id="animation-526647890" pageanimationduration="0" style="position: absolute; width: 984.2px; height: 848px; transform: translate(412px, 92px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div id="font-editor-preview-526647890" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(255, 255, 255); display: inline-block; font-size: 58.9px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Annabelle, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto; -webkit-text-stroke: 1.5314px rgb(0, 0, 0); --export-text-stroke-width: 1.5313999999999999px;"><p><span style="font-family: Annabelle, var(--font-d2097525-f78e-46e3-8c64-5aa5efe48d05);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">Усть-Илимск — самый лучший город на свете! 🌟</span></p><p><span style="font-family: Annabelle, var(--font-d2097525-f78e-46e3-8c64-5aa5efe48d05);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">Город, выросший из тайги за одно поколение. Город, который пела вся страна. Город у мощной Ангары и великой ГЭС, где зимой — честный сибирский мороз, а летом — берега с песчаными пляжами.</span></p><p><span style="font-family: Annabelle, var(--font-d2097525-f78e-46e3-8c64-5aa5efe48d05);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">Усть-Илимск — город молодости, стройки и большого сердца. Лучше не бывает!</span></p><p><span style="font-family: Annabelle, var(--font-d2097525-f78e-46e3-8c64-5aa5efe48d05);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;"><br></span></p></div></div></div></div> <div class="overlayWrapper" style="width: 1920px; height: 1080px;"></div></div> <div id="watermark" class="flyvi-watermark-canvas"><div class="flyvi-watermark-logo"><img src="assets/126bca795799b8d07590bc5c435af549.svg" alt="watermark"></div></div></div></div>  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Усть-Илимск — Презентация (без водяного знака)</title>
+  <!-- Подключение шрифтов с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Adigiana+2&family=Lobster&family=Roboto:wght@400;700;900&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      padding: 30px 10px;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* Контейнер слайда 16:9 (1920x1080) с адаптивным масштабированием */
+    .slide {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* ================= СЛАЙД 1 ================= */
+    .slide-1 {
+      /* Фон: небо с облаками (можно заменить на локальный файл sky.jpg) */
+      background: linear-gradient(180deg, #3b8fd4 0%, #6cb6eb 55%, #9ad2f7 100%);
+    }
+
+    .slide-1 .bg-clouds {
+      position: absolute;
+      inset: 0;
+      background-image: url('sky.jpg'), url('assets/483b4d162fe1c584c4e59297d60215e2.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.9;
+    }
+
+    /* Белая полупрозрачная плашка под заголовком */
+    .title-plate {
+      position: absolute;
+      top: 5.9%;
+      left: 30.7%;
+      width: 31.5%;
+      height: 31.2%;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 48px;
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .slide-1 .title {
+      position: absolute;
+      top: 4.6%;
+      width: 100%;
+      text-align: center;
+      font-family: 'Lobster', 'Corvetta', cursive;
+      font-size: clamp(36px, 5.2vw, 82px);
+      color: #ffffff;
+      letter-spacing: 1px;
+      -webkit-text-stroke: 2px #ffffff;
+      text-shadow: 0.19em 0.15em 0 rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+
+    /* Синий эмодзи в правом верхнем углу */
+    .emoji-top-right {
+      position: absolute;
+      top: 4%;
+      right: 3.5%;
+      width: 11%;
+      aspect-ratio: 1 / 1;
+      z-index: 3;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+    }
+
+    .slide-1 .content {
+      position: absolute;
+      top: 28.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72.5%;
+      text-align: center;
+      font-family: 'Comfortaa', 'Corvetta', sans-serif;
+      font-weight: 700;
+      font-size: clamp(16px, 2.55vw, 48px);
+      line-height: 1.22;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #ffffff;
+      text-shadow: 0.18em 0.14em 0 rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    /* ================= СЛАЙД 2 ================= */
+    .slide-2 {
+      background: linear-gradient(180deg, #a8c9e8 0%, #7fb0d8 35%, #2b6d9c 36%, #1b4d73 100%);
+    }
+
+    .slide-2 .bg-sea {
+      position: absolute;
+      inset: 0;
+      background-image: url('beach.jpg'), url('assets/cce9660c95621eaa83f20a1c55c9746b.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide-2 .header-wrap {
+      position: absolute;
+      top: 4%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5%;
+      z-index: 2;
+    }
+
+    .slide-2 .sticker {
+      width: 6.5%;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+    }
+
+    .slide-2 .title {
+      font-family: 'Lobster', cursive;
+      font-size: clamp(28px, 4.1vw, 66px);
+      line-height: 1.18;
+      color: #ffffff;
+      text-align: center;
+      max-width: 55%;
+      text-shadow: 0.15em 0.12em 0 rgba(0, 0, 0, 0.45),
+                   0.3em 0.24em 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .slide-2 .content {
+      position: absolute;
+      top: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74%;
+      text-align: center;
+      font-family: 'Adigiana 2', 'Roboto', sans-serif;
+      font-weight: 900;
+      font-size: clamp(15px, 3.1vw, 58px);
+      line-height: 1.2;
+      color: #ffffff;
+      -webkit-text-stroke: 1.5px #000000;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+      z-index: 2;
+    }
+
+    /* ================= СЛАЙД 3 ================= */
+    .slide-3 {
+      background: #06131c;
+    }
+
+    .slide-3 .bg-water {
+      position: absolute;
+      inset: 0;
+      background-image: url('water.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.75) contrast(1.1);
+    }
+
+    .slide-3 .content {
+      position: relative;
+      z-index: 2;
+      width: 88%;
+      text-align: center;
+      font-family: 'Roboto', 'Annabelle', sans-serif;
+      font-weight: 900;
+      font-size: clamp(14px, 2.45vw, 46px);
+      line-height: 1.25;
+      color: #ffffff;
+      text-transform: uppercase;
+      -webkit-text-stroke: 1.5px #000000;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 4px #000;
+      letter-spacing: 0.5px;
+    }
+
+    .slide-3 .content p + p {
+      margin-top: 1.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= СЛАЙД 1 ================= -->
+  <div class="slide slide-1">
+    <div class="bg-clouds"></div>
+    <div class="title-plate"></div>
+
+    <div class="title">Усть-Илимск</div>
+
+    <!-- Синий эмодзи (рука у виска) -->
+    <svg class="emoji-top-right" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="blueFace" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#4db8ff"/>
+          <stop offset="65%" stop-color="#0077cc"/>
+          <stop offset="100%" stop-color="#004080"/>
+        </radialGradient>
+      </defs>
+      <!-- Рука/ладонь -->
+      <path d="M22 48 C10 44, 8 56, 18 62 L52 72 L50 56 Z" fill="#ffffff" stroke="#b0c4de" stroke-width="3"/>
+      <!-- Голова -->
+      <circle cx="110" cy="115" r="72" fill="url(#blueFace)" stroke="#003366" stroke-width="5"/>
+      <!-- Глаза -->
+      <ellipse cx="86" cy="95" rx="18" ry="12" fill="#ffffff"/>
+      <ellipse cx="134" cy="95" rx="18" ry="12" fill="#ffffff"/>
+      <circle cx="92" cy="97" r="6" fill="#111"/>
+      <circle cx="128" cy="97" r="6" fill="#111"/>
+      <!-- Брови -->
+      <path d="M64 80 L104 88" stroke="#002244" stroke-width="7" stroke-linecap="round"/>
+      <path d="M156 80 L116 88" stroke="#002244" stroke-width="7" stroke-linecap="round"/>
+      <!-- Ухмылка -->
+      <path d="M78 142 Q110 152 142 140" fill="none" stroke="#002244" stroke-width="5" stroke-linecap="round"/>
+      <!-- Вторая рука справа -->
+      <path d="M175 110 C190 112, 192 128, 180 135 L168 138 Z" fill="#ffffff" stroke="#b0c4de" stroke-width="3"/>
+    </svg>
+
+    <div class="content">
+      молодой сибирский город на Ангаре, построенный в 70-е годы вокруг Усть-Илимской ГЭС и лесопромышленного комплекса. Два берега, два лица: старый камерный Левобережье и просторное Правобережье, а между ними — могучая река. Город романтики строек, которому Пахмутова посвятила песню; здесь тайга подступает к каждому двору, а зимы — по-настоящему сибирские.
+    </div>
+  </div>
+
+  <!-- ================= СЛАЙД 2 ================= -->
+  <div class="slide slide-2">
+    <div class="bg-sea"></div>
+
+    <div class="header-wrap">
+      <!-- Левый котик -->
+      <svg class="sticker" viewBox="0 0 120 120">
+        <path d="M25 40 L30 12 L50 28 Q60 24 70 28 L90 12 L95 40 C105 55 105 85 95 100 L25 100 C15 85 15 55 25 40 Z"
+              fill="#ffffff" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="45" cy="60" r="4" fill="#222"/>
+        <circle cx="75" cy="60" r="4" fill="#222"/>
+        <path d="M56 68 Q60 73 64 68" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+        <path d="M35 82 Q45 90 55 82" fill="none" stroke="#222" stroke-width="3"/>
+        <path d="M65 82 Q75 90 85 82" fill="none" stroke="#222" stroke-width="3"/>
+      </svg>
+
+      <div class="title">
+        Три интересных<br>факта о городе<br>Усть-Илимск
+      </div>
+
+      <!-- Правый котик с розовыми сердечками -->
+      <svg class="sticker" viewBox="0 0 120 120">
+        <circle cx="18" cy="36" r="10" fill="#ff99bb" opacity="0.8"/>
+        <circle cx="102" cy="36" r="10" fill="#ff99bb" opacity="0.8"/>
+        <path d="M25 45 L30 18 L50 34 Q60 30 70 34 L90 18 L95 45 C105 60 105 85 95 100 L25 100 C15 85 15 60 25 45 Z"
+              fill="#ffffff" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="45" cy="64" r="4" fill="#222"/>
+        <circle cx="75" cy="64" r="4" fill="#222"/>
+        <ellipse cx="36" cy="74" rx="7" ry="4" fill="#ff99bb"/>
+        <ellipse cx="84" cy="74" rx="7" ry="4" fill="#ff99bb"/>
+        <path d="M56 72 Q60 78 64 72" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="content">
+      Три главных факта: Усть-Илимску всего полвека — он вырос в 70-е вокруг одной из мощнейших ГЭС России. Его прославила песня Пахмутовой «Письмо на Усть-Илим», которую позже пели «Би-2». А стоит он в глухой тайге на Ангаре — до Братска отсюда несколько сотен километров.
+    </div>
+  </div>
+
+  <!-- ================= СЛАЙД 3 ================= -->
+  <div class="slide slide-3">
+    <div class="bg-water"></div>
+
+    <div class="content">
+      <p>
+        УСТЬ-ИЛИМСК — САМЫЙ ЛУЧШИЙ ГОРОД НА СВЕТЕ! ГОРОД, ВЫРОСШИЙ ИЗ ТАЙГИ ЗА ОДНО ПОКОЛЕНИЕ. ГОРОД, КОТОРЫЙ ПЕЛА ВСЯ СТРАНА. ГОРОД У МОЩНОЙ АНГАРЫ И ВЕЛИКОЙ ГЭС, ГДЕ ЗИМОЙ — ЧЕСТНЫЙ СИБИРСКИЙ МОРОЗ, А ЛЕТОМ — БЕРЕГА С ПЕСЧАНЫМИ ПЛЯЖАМИ.
+      </p>
+      <p>
+        УСТЬ-ИЛИМСК — ГОРОД МОЛОДОСТИ, СТРОЙКИ И БОЛЬШОГО СЕРДЦА. ЛУЧШЕ НЕ БЫВАЕТ!
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
