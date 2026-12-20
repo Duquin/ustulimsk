@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Усть-Илимск — Презентация (без водяного знака)</title>
+  <!-- Подключение шрифтов с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Adigiana+2&family=Lobster&family=Roboto:wght@400;700;900&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      padding: 30px 10px;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* Контейнер слайда 16:9 (1920x1080) с адаптивным масштабированием */
+    .slide {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* ================= СЛАЙД 1 ================= */
+    .slide-1 {
+      /* Фон: небо с облаками (можно заменить на локальный файл sky.jpg) */
+      background: linear-gradient(180deg, #3b8fd4 0%, #6cb6eb 55%, #9ad2f7 100%);
+    }
+
+    .slide-1 .bg-clouds {
+      position: absolute;
+      inset: 0;
+      background-image: url('sky.jpg'), url('assets/483b4d162fe1c584c4e59297d60215e2.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.9;
+    }
+
+    /* Белая полупрозрачная плашка под заголовком */
+    .title-plate {
+      position: absolute;
+      top: 5.9%;
+      left: 30.7%;
+      width: 31.5%;
+      height: 31.2%;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 48px;
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .slide-1 .title {
+      position: absolute;
+      top: 4.6%;
+      width: 100%;
+      text-align: center;
+      font-family: 'Lobster', 'Corvetta', cursive;
+      font-size: clamp(36px, 5.2vw, 82px);
+      color: #ffffff;
+      letter-spacing: 1px;
+      -webkit-text-stroke: 2px #ffffff;
+      text-shadow: 0.19em 0.15em 0 rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+
+    /* Синий эмодзи в правом верхнем углу */
+    .emoji-top-right {
+      position: absolute;
+      top: 4%;
+      right: 3.5%;
+      width: 11%;
+      aspect-ratio: 1 / 1;
+      z-index: 3;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+    }
+
+    .slide-1 .content {
+      position: absolute;
+      top: 28.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72.5%;
+      text-align: center;
+      font-family: 'Comfortaa', 'Corvetta', sans-serif;
+      font-weight: 700;
+      font-size: clamp(16px, 2.55vw, 48px);
+      line-height: 1.22;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #ffffff;
+      text-shadow: 0.18em 0.14em 0 rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    /* ================= СЛАЙД 2 ================= */
+    .slide-2 {
+      background: linear-gradient(180deg, #a8c9e8 0%, #7fb0d8 35%, #2b6d9c 36%, #1b4d73 100%);
+    }
+
+    .slide-2 .bg-sea {
+      position: absolute;
+      inset: 0;
+      background-image: url('beach.jpg'), url('assets/cce9660c95621eaa83f20a1c55c9746b.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide-2 .header-wrap {
+      position: absolute;
+      top: 4%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5%;
+      z-index: 2;
+    }
+
+    .slide-2 .sticker {
+      width: 6.5%;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+    }
+
+    .slide-2 .title {
+      font-family: 'Lobster', cursive;
+      font-size: clamp(28px, 4.1vw, 66px);
+      line-height: 1.18;
+      color: #ffffff;
+      text-align: center;
+      max-width: 55%;
+      text-shadow: 0.15em 0.12em 0 rgba(0, 0, 0, 0.45),
+                   0.3em 0.24em 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .slide-2 .content {
+      position: absolute;
+      top: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74%;
+      text-align: center;
+      font-family: 'Adigiana 2', 'Roboto', sans-serif;
+      font-weight: 900;
+      font-size: clamp(15px, 3.1vw, 58px);
+      line-height: 1.2;
+      color: #ffffff;
+      -webkit-text-stroke: 1.5px #000000;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+      z-index: 2;
+    }
+
+    /* ================= СЛАЙД 3 ================= */
+    .slide-3 {
+      background: #06131c;
+    }
+
+    .slide-3 .bg-water {
+      position: absolute;
+      inset: 0;
+      background-image: url('water.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.75) contrast(1.1);
+    }
+
+    .slide-3 .content {
+      position: relative;
+      z-index: 2;
+      width: 88%;
+      text-align: center;
+      font-family: 'Roboto', 'Annabelle', sans-serif;
+      font-weight: 900;
+      font-size: clamp(14px, 2.45vw, 46px);
+      line-height: 1.25;
+      color: #ffffff;
+      text-transform: uppercase;
+      -webkit-text-stroke: 1.5px #000000;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 4px #000;
+      letter-spacing: 0.5px;
+    }
+
+    .slide-3 .content p + p {
+      margin-top: 1.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= СЛАЙД 1 ================= -->
+  <div class="slide slide-1">
+    <div class="bg-clouds"></div>
+    <div class="title-plate"></div>
+
+    <div class="title">Усть-Илимск</div>
+
+    <!-- Синий эмодзи (рука у виска) -->
+    <svg class="emoji-top-right" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="blueFace" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#4db8ff"/>
+          <stop offset="65%" stop-color="#0077cc"/>
+          <stop offset="100%" stop-color="#004080"/>
+        </radialGradient>
+      </defs>
+      <!-- Рука/ладонь -->
+      <path d="M22 48 C10 44, 8 56, 18 62 L52 72 L50 56 Z" fill="#ffffff" stroke="#b0c4de" stroke-width="3"/>
+      <!-- Голова -->
+      <circle cx="110" cy="115" r="72" fill="url(#blueFace)" stroke="#003366" stroke-width="5"/>
+      <!-- Глаза -->
+      <ellipse cx="86" cy="95" rx="18" ry="12" fill="#ffffff"/>
+      <ellipse cx="134" cy="95" rx="18" ry="12" fill="#ffffff"/>
+      <circle cx="92" cy="97" r="6" fill="#111"/>
+      <circle cx="128" cy="97" r="6" fill="#111"/>
+      <!-- Брови -->
+      <path d="M64 80 L104 88" stroke="#002244" stroke-width="7" stroke-linecap="round"/>
+      <path d="M156 80 L116 88" stroke="#002244" stroke-width="7" stroke-linecap="round"/>
+      <!-- Ухмылка -->
+      <path d="M78 142 Q110 152 142 140" fill="none" stroke="#002244" stroke-width="5" stroke-linecap="round"/>
+      <!-- Вторая рука справа -->
+      <path d="M175 110 C190 112, 192 128, 180 135 L168 138 Z" fill="#ffffff" stroke="#b0c4de" stroke-width="3"/>
+    </svg>
+
+    <div class="content">
+      молодой сибирский город на Ангаре, построенный в 70-е годы вокруг Усть-Илимской ГЭС и лесопромышленного комплекса. Два берега, два лица: старый камерный Левобережье и просторное Правобережье, а между ними — могучая река. Город романтики строек, которому Пахмутова посвятила песню; здесь тайга подступает к каждому двору, а зимы — по-настоящему сибирские.
+    </div>
+  </div>
+
+  <!-- ================= СЛАЙД 2 ================= -->
+  <div class="slide slide-2">
+    <div class="bg-sea"></div>
+
+    <div class="header-wrap">
+      <!-- Левый котик -->
+      <svg class="sticker" viewBox="0 0 120 120">
+        <path d="M25 40 L30 12 L50 28 Q60 24 70 28 L90 12 L95 40 C105 55 105 85 95 100 L25 100 C15 85 15 55 25 40 Z"
+              fill="#ffffff" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="45" cy="60" r="4" fill="#222"/>
+        <circle cx="75" cy="60" r="4" fill="#222"/>
+        <path d="M56 68 Q60 73 64 68" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+        <path d="M35 82 Q45 90 55 82" fill="none" stroke="#222" stroke-width="3"/>
+        <path d="M65 82 Q75 90 85 82" fill="none" stroke="#222" stroke-width="3"/>
+      </svg>
+
+      <div class="title">
+        Три интересных<br>факта о городе<br>Усть-Илимск
+      </div>
+
+      <!-- Правый котик с розовыми сердечками -->
+      <svg class="sticker" viewBox="0 0 120 120">
+        <circle cx="18" cy="36" r="10" fill="#ff99bb" opacity="0.8"/>
+        <circle cx="102" cy="36" r="10" fill="#ff99bb" opacity="0.8"/>
+        <path d="M25 45 L30 18 L50 34 Q60 30 70 34 L90 18 L95 45 C105 60 105 85 95 100 L25 100 C15 85 15 60 25 45 Z"
+              fill="#ffffff" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="45" cy="64" r="4" fill="#222"/>
+        <circle cx="75" cy="64" r="4" fill="#222"/>
+        <ellipse cx="36" cy="74" rx="7" ry="4" fill="#ff99bb"/>
+        <ellipse cx="84" cy="74" rx="7" ry="4" fill="#ff99bb"/>
+        <path d="M56 72 Q60 78 64 72" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="content">
+      Три главных факта: Усть-Илимску всего полвека — он вырос в 70-е вокруг одной из мощнейших ГЭС России. Его прославила песня Пахмутовой «Письмо на Усть-Илим», которую позже пели «Би-2». А стоит он в глухой тайге на Ангаре — до Братска отсюда несколько сотен километров.
+    </div>
+  </div>
+
+  <!-- ================= СЛАЙД 3 ================= -->
+  <div class="slide slide-3">
+    <div class="bg-water"></div>
+
+    <div class="content">
+      <p>
+        УСТЬ-ИЛИМСК — САМЫЙ ЛУЧШИЙ ГОРОД НА СВЕТЕ! ГОРОД, ВЫРОСШИЙ ИЗ ТАЙГИ ЗА ОДНО ПОКОЛЕНИЕ. ГОРОД, КОТОРЫЙ ПЕЛА ВСЯ СТРАНА. ГОРОД У МОЩНОЙ АНГАРЫ И ВЕЛИКОЙ ГЭС, ГДЕ ЗИМОЙ — ЧЕСТНЫЙ СИБИРСКИЙ МОРОЗ, А ЛЕТОМ — БЕРЕГА С ПЕСЧАНЫМИ ПЛЯЖАМИ.
+      </p>
+      <p>
+        УСТЬ-ИЛИМСК — ГОРОД МОЛОДОСТИ, СТРОЙКИ И БОЛЬШОГО СЕРДЦА. ЛУЧШЕ НЕ БЫВАЕТ!
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
